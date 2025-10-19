@@ -50,10 +50,39 @@ void Fraction::simplify(){
     num /= gcd;
     den /= gcd;
 
-    //Ensures the den. is always positive
     if (den < 0) {
         num = -num;
         den = -den;
     }
 }
 
+
+Fraction operator+(const Fraction& lhs, const Fraction& rhs) {
+    // (a/b + c/d) = (ad + bc) / bd
+    return Fraction();
+}
+
+// Subtraction
+Fraction operator-(const Fraction& lhs, const Fraction& rhs) {
+    // (a/b - c/d) = (ad - bc) / bd
+    return Fraction();
+}
+
+// Multiplication
+Fraction operator*(const Fraction& lhs, const Fraction& rhs) {
+    // (a/b * c/d) = (ac) / (bd)
+    return Fraction();
+}
+
+// Division
+Fraction operator/(const Fraction& lhs, const Fraction& rhs) {
+    // (a/b ÷ c/d) = (ad) / (bc)
+    // throw error if rhs.num == 0
+    return Fraction();
+}
+
+// Stream output
+std::ostream& operator<<(std::ostream& os, const Fraction& f) {
+    // output (e.g. os << f.num << '/' << f.den;)
+    return os;
+}
