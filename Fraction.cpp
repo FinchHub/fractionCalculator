@@ -1,3 +1,4 @@
+#include <iostream>
 #include "Fraction.h"
 #include <stdexcept>
 
@@ -58,31 +59,45 @@ void Fraction::simplify(){
 
 
 Fraction operator+(const Fraction& lhs, const Fraction& rhs) {
-    // (a/b + c/d) = (ad + bc) / bd
-    return Fraction();
+    int newNum = lhs.num * rhs.den + rhs.num * lhs.den;
+    int newDen = lhs.den * rhs.den;
+
+    Fraction result{newNum, newDen};
+    result.simplify();
+    return result;
 }
 
-// Subtraction
 Fraction operator-(const Fraction& lhs, const Fraction& rhs) {
-    // (a/b - c/d) = (ad - bc) / bd
-    return Fraction();
+    int newNum = lhs.num * rhs.den - rhs.num * lhs.den;
+    int newDen = lhs.den * rhs.den;
+
+    Fraction result{newNum, newDen};
+    result.simplify();
+    return result;
+
+
 }
 
-// Multiplication
 Fraction operator*(const Fraction& lhs, const Fraction& rhs) {
-    // (a/b * c/d) = (ac) / (bd)
-    return Fraction();
+    int newNum = lhs.num * rhs.num;
+    int newDen = lhs.den * rhs.den;
+
+    Fraction result{newNum, newDen};
+    result.simplify();
+    return result;
 }
 
-// Division
 Fraction operator/(const Fraction& lhs, const Fraction& rhs) {
-    // (a/b ÷ c/d) = (ad) / (bc)
-    // throw error if rhs.num == 0
-    return Fraction();
+    int newNum = lhs.num * rhs.num;
+    if (rhs.num == 0) throw std::invalid_argument("Cannot divide by zero!");
+    int newDen = lhs.den * rhs.den;
+
+    Fraction result{newNum, newDen};
+    result.simplify();
+    return result;
 }
 
-// Stream output
 std::ostream& operator<<(std::ostream& os, const Fraction& f) {
-    // output (e.g. os << f.num << '/' << f.den;)
+    os << f.getNumerator() << '/' << f.getDenominator();
     return os;
 }
