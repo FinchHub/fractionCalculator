@@ -1,3 +1,4 @@
+#include "Fraction.h"
 #include <stdexcept>
 
 class Fraction {
@@ -17,5 +18,25 @@ private:
 
         num = numVal;
         den = denVal;
+    }
+
+    int getNumerator() const {
+        return num; 
+    }
+
+    int getDenominator() const {
+        return den;
+    }
+
+    void setNumerator(int n){
+        num = n;
+    }
+
+    void setDenominator(int d){
+        den = d;
+    }
+
+    void simplify(){
+
     }
 };
