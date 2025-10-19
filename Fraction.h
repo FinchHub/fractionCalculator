@@ -1,11 +1,20 @@
 #pragma once
+#include <stdexcept>
 
-int getNumerator();
+class Fraction {
+private:
+    int num;
+    int den;
 
-int getDenominator();
+public:
+    Fraction();
+    Fraction(int numVal, int denVal);
 
-void setNumerator(int n);
+    int getNumerator() const;
+    int getDenominator() const;
 
-void setDenominator(int d); // throws exception if d == 0
+    void setNumerator(int n);
+    void setDenominator(int d); // throws exception if d == 0
 
-void simplify();
+    void simplify();
+};
