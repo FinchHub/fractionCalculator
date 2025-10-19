@@ -18,6 +18,7 @@ int main() {
     char slash;
 
     Fraction frac(1, 3);    
+    Fraction newFrac(n, d);
 
     while(true) {
         std::cout << "Fraction: " << frac << '\n';
@@ -53,7 +54,9 @@ int main() {
                 continue;
             }
 
+            std::cout << "====================" << std::endl;
             std::cout << "New Fraction: " << frac << std::endl;
+            std::cout << "====================" << std::endl;
 
         } else if (choice == 2) {
             std::cout << "Enter fraction: ";
@@ -65,11 +68,10 @@ int main() {
             }
 
             try {
-                Fraction fracToAdd(n, d);
-                Fraction sumOfFracs =  frac + fracToAdd;
-
-                std::cout << "Sum: " << sumOfFracs << std::endl;
-
+                newFrac = {n, d};
+                Fraction finalFrac =  frac + newFrac;
+                std::cout << "Sum: " << frac << " + " << newFrac << " = " << finalFrac << std::endl;
+                frac = finalFrac;
             } catch (const std::invalid_argument& e) {
                 std::cerr << "Error: " << e.what() << std::endl;
                 continue;
@@ -84,8 +86,10 @@ int main() {
             }
 
             try {
-                Fraction fracToSub(n, d);
-                Fraction diffOfFracs = frac - fracToSub;
+                newFrac = {n, d};
+                Fraction finalFrac = frac - newFrac;
+                std::cout << "Sum: " << frac << " - " << newFrac << " = " << finalFrac << std::endl;
+                frac = finalFrac;
             } catch (const std::invalid_argument& e) {
                 std::cerr << "Error: " << e.what() << std::endl;
                 continue;
@@ -100,8 +104,10 @@ int main() {
             }
 
             try {
-                Fraction fracToMult(n, d);
-                Fraction ProdOfFracs = frac * fracToMult;
+                newFrac = {n, d};
+                Fraction finalFrac =  frac * newFrac;
+                std::cout << "Sum: " << frac << " * " << newFrac << " = " << finalFrac << std::endl;
+                frac = finalFrac;
             } catch (const std::invalid_argument& e) {
                 std::cerr << "Error: " << e.what() << std::endl;
                 continue;
@@ -116,8 +122,10 @@ int main() {
             }
 
             try {
-                Fraction fracToDiv(n, d);
-                Fraction DivOfFracs = frac * fracToDiv;
+                newFrac = {n, d};
+                Fraction finalFrac =  frac / newFrac;
+                std::cout << "Sum: " << frac << " / " << newFrac << " = " << finalFrac << std::endl;
+                frac = finalFrac;
             } catch (const std::invalid_argument& e) {
                 std::cerr << "Error: " << e.what() << std::endl;
                 continue;
