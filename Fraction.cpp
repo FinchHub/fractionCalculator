@@ -88,9 +88,9 @@ Fraction operator*(const Fraction& lhs, const Fraction& rhs) {
 }
 
 Fraction operator/(const Fraction& lhs, const Fraction& rhs) {
-    int newNum = lhs.num * rhs.num;
     if (rhs.num == 0) throw std::invalid_argument("Cannot divide by zero!");
-    int newDen = lhs.den * rhs.den;
+    int newNum = lhs.num * rhs.den;
+    int newDen = lhs.den * rhs.num;
 
     Fraction result{newNum, newDen};
     result.simplify();
